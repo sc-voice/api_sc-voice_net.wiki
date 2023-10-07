@@ -22,4 +22,4 @@ All API servers use identical software but usage and traffic are determined by U
 * pli.api-sc-voice.net (Pali audio)
 * de.api-sc-voice.net (DE audio)
 
-
+Additional servers will be added as EBT translations for individual languages grow in size.
