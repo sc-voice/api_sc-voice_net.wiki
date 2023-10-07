@@ -15,6 +15,7 @@ SuttaCentral Voice API (Application Programming Interface) servers provide the f
 * NodeJS 20
 
 ### Planned Servers
+All API servers use identical software but usage and traffic are determined by URL:
 
 * www.api.sc-voice.net (General use including SuttaCentral suttaplex audio link redirection. Audio for languages not directly supported by other API servers)
 * en.api-sc-voice.net (English audio)
