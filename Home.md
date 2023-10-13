@@ -9,7 +9,7 @@ SuttaCentral Voice API (Application Programming Interface) servers provide the f
 ### Server Configuration
 
 * Nanode 1GB
-* Debian 12
+* Debian 12 (bookworm)
 * Docker
 * certbot for SSL Certificate renewal
 * NodeJS 20
