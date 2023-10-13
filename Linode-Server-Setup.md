@@ -2,7 +2,98 @@
 
 * Nanode 1GB
 * Debian 12
-* Docker
-* certbot for SSL Certificate renewal
-* NodeJS 20
 
+### Step 2. Secure root user
+
+SSH into Linode server as root and 
+create user unroot with a strong password:
+
+```
+sudo adduser unroot
+sudo usermod -aG sudo unroot
+sudo visudo
+```
+
+Append the following line to the end of the sudoers file
+to not require unroot password for sudo command:
+
+```
+unroot  ALL=(ALL) NOPASSWD: ALL
+```
+
+Test unroot setup
+
+1. Add administrator public keys to ```/home/unroot/.ssh/authorized_keys```.
+1. Logout of server
+1. Login to server as unroot
+1. Verify that sudo works
+
+Secure root user
+
+```
+sudo vim /etc/ssh/sshd_config
+```
+
+Uncomment the "PermitRootLogin" line and set the value to "no". Save and exit vim.
+Restart ssh daemon.
+
+```
+sudo systemctl restart sshd
+```
+
+* Verify that SSH root login is no longer possible.
+* Verify that unroot login is still possible and has sudo permissions
+
+### Step 3. Set hostname
+
+Set the hostname to "XX.api.sc-voice.net", 
+where XX is the language prefix (e.g., "www", "en", etc.).
+
+```
+sudo hostnamectl set-hostname XX.api.sc-voice.net
+hostname
+```
+Setting the hostname will help reduce confusion 
+when administering servers.
+
+### Step 4. Update DNS record
+
+Add a DNS "A" record to the Google Domains control panet for "sc-voice.net".
+Set the value of the new record to the IPV4 address of the new server.
+Set the name of the new record to "XX.api", where XX is the language handled by the server.
+
+### Step 4. Install software
+
+SSH to Linode server as unroot.
+Install get and load server source.
+
+```
+sudo apt-get update && sudo apt-get upgrade -y
+sudo apt install git -y
+git clone https://github.com/sc-voice/api.sc-voice.net.git
+cd api.sc-voice.net/linode/bookworm
+./01-install-nginx.sh
+./02-configure-nginx.sh
+./03-ufw-firewall.sh
+```
+
+### Step 5. Install Docker Engine
+
+SSH to Linode server as unroot.
+
+```
+./04-install-docker.sh
+```
+
+Logout and SSH to Linode server as unroot.
+Now you can test that unroot can access Docker
+
+```
+docker images
+```
+
+
+=================== TBD ==================
+
+* certbot for SSL Certificate renewal
+* NodeJS 21
