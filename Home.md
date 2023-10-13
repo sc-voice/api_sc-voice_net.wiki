@@ -8,4 +8,4 @@ SuttaCentral Voice API (Application Programming Interface) servers provide the f
 
 For more information, see [admin.sc-voice.net](admin.sc-voice.net)
 
-* [Linode Server Setup]
+* [[Linode Server Setup]]
