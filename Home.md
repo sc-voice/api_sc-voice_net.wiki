@@ -8,20 +8,4 @@ SuttaCentral Voice API (Application Programming Interface) servers provide the f
 
 For more information, see [admin.sc-voice.net](admin.sc-voice.net)
 
-### Server Configuration
-
-* Nanode 1GB
-* Debian 12
-* Docker
-* certbot for SSL Certificate renewal
-* NodeJS 20
-
-### Planned Servers
-All API servers use identical software but usage and traffic are determined by URL:
-
-* www.api.sc-voice.net (General use including SuttaCentral suttaplex audio link redirection. Audio for languages not directly supported by other API servers)
-* en.api-sc-voice.net (English audio)
-* pli.api-sc-voice.net (Pali audio)
-* de.api-sc-voice.net (DE audio)
-
-Additional servers will be added as EBT translations for individual languages grow in size.
+* [Linode Server Setup]
