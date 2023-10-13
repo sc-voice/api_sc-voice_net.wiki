@@ -2,6 +2,8 @@
 
 * Nanode 1GB
 * Debian 12
+* Region: Fremont
+* Cost: $5/month
 
 ### Step 2. Secure root user
 
@@ -34,7 +36,7 @@ Secure root user
 sudo vim /etc/ssh/sshd_config
 ```
 
-Uncomment the "PermitRootLogin" line and set the value to "no". Save and exit vim.
+Uncomment the ```PermitRootLogin``` line and set the value to ```no```. Save and exit vim.
 Restart ssh daemon.
 
 ```
@@ -46,8 +48,8 @@ sudo systemctl restart sshd
 
 ### Step 3. Set hostname
 
-Set the hostname to "XX.api.sc-voice.net", 
-where XX is the language prefix (e.g., "www", "en", etc.).
+Set the hostname to ```XX.api.sc-voice.net```, 
+where ```XX``` is the language prefix (e.g., "www", "en", etc.).
 
 ```
 sudo hostnamectl set-hostname XX.api.sc-voice.net
@@ -58,9 +60,9 @@ when administering servers.
 
 ### Step 4. Update DNS record
 
-Add a DNS "A" record to the Google Domains control panet for "sc-voice.net".
+Add a DNS ```A``` record to the Google Domains control panet for ```sc-voice.net```.
 Set the value of the new record to the IPV4 address of the new server.
-Set the name of the new record to "XX.api", where XX is the language handled by the server.
+Set the name of the new record to ```XX.api```, where XX is the language handled by the server.
 
 ### Step 4. Install software
 
