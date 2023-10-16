@@ -87,10 +87,10 @@ SSH to Linode server as unroot.
 ./04-install-docker.sh
 ```
 
-Logout and SSH to Linode server as unroot.
-Now you can test that unroot can access Docker
+Verify that Docker is available.
 
 ```
+hash -r
 docker images
 ```
 
