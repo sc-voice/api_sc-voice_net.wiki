@@ -61,10 +61,11 @@ when administering servers.
 ### Step 4. Update DNS record
 
 Add a DNS ```A``` record to the Google Domains control panet for ```sc-voice.net```.
-Set the value of the new record to the IPV4 address of the new server.
-Set the name of the new record to ```XX.api```, where XX is the language handled by the server.
 
-### Step 4. Install software
+* Set the name of the new record to ```XX.api```, where XX is the language handled by the server.
+* Set the value of the new record to the IPV4 address of the new server.
+
+### Step 4. Install NGinX and Firewall 
 
 SSH to Linode server as unroot.
 Install get and load server source.
@@ -78,6 +79,8 @@ cd api.sc-voice.net/linode/bookworm
 ./02-configure-nginx.sh
 ./03-ufw-firewall.sh
 ```
+
+Verify that NGinX is running with a browser.
 
 ### Step 5. Install Docker Engine
 
@@ -94,8 +97,20 @@ hash -r
 docker images
 ```
 
+### Step 6. Launch server
 
-=================== TBD ==================
+Install credentials and launch Docker container
 
-* certbot for SSL Certificate renewal
-* NodeJS 21
+```
+./05-certbot.sh
+./06-aws-creds.sh
+./07-configure-docker.sh
+```
+
+Test with browser using HTTPS.
+
+### Step 7. Set up scheduled tasks
+
+```
+./08-cron.sh
+```
