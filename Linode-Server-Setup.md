@@ -3,6 +3,10 @@
 * Nanode 1GB
 * Debian 12
 * Region: Fremont
+* Shared CPU
+* Linode Label: XXX.api.sc-voice.net (where XXX is the DNS prefix for that server)
+* Add Tag: api.sc-voice.net
+* Root Password: (generate and store in a safe place)
 * Cost: $5/month
 
 ### Step 2. Secure root user
