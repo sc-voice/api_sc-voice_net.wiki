@@ -115,7 +115,25 @@ cd api.sc-voice.net/linode/bookworm
 ./03-ufw-firewall.sh
 ```
 
-Verify that NGinX is running with a browser.
+Check NGinX status
+
+```
+systemctl status nginx
+```
+
+It necessary, start it:
+
+```
+systemctl enable --now nginx
+```
+
+Verify that NGinX is running with a browser
+
+```
+sudo systemctl enable --now nginx
+```
+
+You should see "An error occurred. ... Faithfully yours, nginx".
 
 ### Step 7. Install Docker Engine
 
