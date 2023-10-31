@@ -6,7 +6,7 @@ Configure new Linode:
 * Region: Fremont
 * Shared CPU
 * Nanode 1GB ($5/month)
-* Linode Label: XXX.api.sc-voice.net (where XXX is the DNS prefix for that server)
+* Linode Label: XXX.api.sc-voice.net (where XXX is the language/function for that server)
 * Add Tag: api.sc-voice.net
 * Root Password: (generate and store in a safe place)
 * Add SSH Keys: (add at least one)
@@ -17,9 +17,16 @@ Configure new Linode:
 
 Click <kbd>Create Linode</kbd>
 
-### Step 2. Secure root user
+### Step 2. Update DNS record
 
-SSH into Linode server as root and 
+Add a DNS ```A``` record to the Google Domains control panet for ```sc-voice.net```.
+
+* Set the name of the new record to ```XXX.api```, where XXX is the language/function for the server.
+* Set the value of the new record to the IPV4 address of the new server.
+
+### Step 3. Secure root user
+
+SSH into Linode server as **root** and 
 create user unroot with a strong password:
 
 ```
@@ -33,6 +40,15 @@ to not require unroot password for sudo command:
 
 ```
 unroot  ALL=(ALL) NOPASSWD: ALL
+```
+
+Create a `.ssh` folder:
+
+```
+mkdir ~/.ssh
+chmod 700 ~/.ssh
+echo > ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
 ```
 
 Test unroot setup
@@ -69,13 +85,6 @@ hostname
 ```
 Setting the hostname will help reduce confusion 
 when administering servers.
-
-### Step 4. Update DNS record
-
-Add a DNS ```A``` record to the Google Domains control panet for ```sc-voice.net```.
-
-* Set the name of the new record to ```XX.api```, where XX is the language handled by the server.
-* Set the value of the new record to the IPV4 address of the new server.
 
 ### Step 4. Install NGinX and Firewall 
 
