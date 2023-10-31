@@ -24,7 +24,21 @@ Add a DNS ```A``` record to the Google Domains control panet for ```sc-voice.net
 * Set the name of the new record to ```XXX.api```, where XXX is the language/function for the server.
 * Set the value of the new record to the IPV4 address of the new server.
 
-### Step 3. Create unroot user
+### Step 3. Set hostname
+
+SSH into Linode server as **root** 
+
+Set the hostname to ```XXX.api.sc-voice.net```, 
+where ```XXX``` is the language/function for the server.
+
+```
+hostnamectl set-hostname XX.api.sc-voice.net
+hostname
+```
+Setting the hostname will help reduce confusion 
+when administering servers.
+
+### Step 4. Create unroot user
 The unroot user is standard user who can sudo when needed.
 
 SSH into Linode server as **root** and 
@@ -55,7 +69,7 @@ chmod 600 ~/.ssh/authorized_keys
 To expedite logging into the server as unroot,
 add the public SSH keys for any admins to ```~/.ssh/authorized_keys```.
 
-### Step 4. Secure root user
+### Step 5. Secure root user
 
 Test unroot setup
 
@@ -79,18 +93,6 @@ sudo systemctl restart sshd
 
 * Verify that SSH root login is no longer possible.
 * Verify that unroot login is still possible and has sudo permissions
-
-### Step 5. Set hostname
-
-Set the hostname to ```XX.api.sc-voice.net```, 
-where ```XX``` is the language prefix (e.g., "www", "en", etc.).
-
-```
-sudo hostnamectl set-hostname XX.api.sc-voice.net
-hostname
-```
-Setting the hostname will help reduce confusion 
-when administering servers.
 
 ### Step 6. Install NGinX and Firewall 
 
