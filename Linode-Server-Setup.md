@@ -97,12 +97,18 @@ sudo systemctl restart sshd
 ### Step 6. Install NGinX and Firewall 
 
 SSH to Linode server as unroot.
-Install get and load server source.
+
+Install git and load server source.
 
 ```
 sudo apt-get update && sudo apt-get upgrade -y
 sudo apt install git -y
 git clone https://github.com/sc-voice/api.sc-voice.net.git
+```
+
+Install NGinX and UFW firewall
+
+```
 cd api.sc-voice.net/linode/bookworm
 ./01-install-nginx.sh
 ./02-configure-nginx.sh
