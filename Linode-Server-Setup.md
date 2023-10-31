@@ -53,7 +53,7 @@ chmod 600 ~/.ssh/authorized_keys
 ```
 
 To expedite logging into the server as unroot,
-add the public SSH keys for any admints to ```~/.ssh/authorized_keys```.
+add the public SSH keys for any admins to ```~/.ssh/authorized_keys```.
 
 ### Step 4. Secure root user
 
@@ -80,7 +80,7 @@ sudo systemctl restart sshd
 * Verify that SSH root login is no longer possible.
 * Verify that unroot login is still possible and has sudo permissions
 
-### Step 3. Set hostname
+### Step 5. Set hostname
 
 Set the hostname to ```XX.api.sc-voice.net```, 
 where ```XX``` is the language prefix (e.g., "www", "en", etc.).
@@ -92,7 +92,7 @@ hostname
 Setting the hostname will help reduce confusion 
 when administering servers.
 
-### Step 4. Install NGinX and Firewall 
+### Step 6. Install NGinX and Firewall 
 
 SSH to Linode server as unroot.
 Install get and load server source.
@@ -109,7 +109,7 @@ cd api.sc-voice.net/linode/bookworm
 
 Verify that NGinX is running with a browser.
 
-### Step 5. Install Docker Engine
+### Step 7. Install Docker Engine
 
 SSH to Linode server as unroot.
 
@@ -124,7 +124,7 @@ hash -r
 docker images
 ```
 
-### Step 6. Launch server
+### Step 8. Launch server
 
 Install credentials and launch Docker container
 
@@ -136,7 +136,7 @@ Install credentials and launch Docker container
 
 Test with browser using HTTPS.
 
-### Step 7. Set up scheduled tasks
+### Step 9. Set up scheduled tasks
 
 ```
 ./08-cron.sh
