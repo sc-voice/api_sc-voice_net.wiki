@@ -24,7 +24,8 @@ Add a DNS ```A``` record to the Google Domains control panet for ```sc-voice.net
 * Set the name of the new record to ```XXX.api```, where XXX is the language/function for the server.
 * Set the value of the new record to the IPV4 address of the new server.
 
-### Step 3. Secure root user
+### Step 3. Create unroot user
+The unroot user is standard user who can sudo when needed.
 
 SSH into Linode server as **root** and 
 create user unroot with a strong password:
@@ -50,6 +51,11 @@ chmod 700 ~/.ssh
 echo > ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 ```
+
+To expedite logging into the server as unroot,
+add the public SSH keys for any admints to ```~/.ssh/authorized_keys```.
+
+### Step 4. Secure root user
 
 Test unroot setup
 
