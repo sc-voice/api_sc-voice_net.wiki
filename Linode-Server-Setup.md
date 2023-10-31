@@ -109,7 +109,7 @@ git clone https://github.com/sc-voice/api.sc-voice.net.git
 Install NGinX and UFW firewall
 
 ```
-cd api.sc-voice.net/linode/bookworm
+cd ~/api.sc-voice.net/linode/bookworm
 ./01-install-nginx.sh
 ./02-configure-nginx.sh
 ./03-ufw-firewall.sh
@@ -127,7 +127,8 @@ It necessary, start it:
 systemctl enable --now nginx
 ```
 
-Verify that NGinX is running with a browser
+Verify that NGinX is running with a browser using the 
+HTTP protocol (e.g., http://XXX.api.sc-voice.net)
 
 ```
 sudo systemctl enable --now nginx
@@ -140,22 +141,33 @@ You should see "An error occurred. ... Faithfully yours, nginx".
 SSH to Linode server as unroot.
 
 ```
+cd ~/api.sc-voice.net/linode/bookworm
 ./04-install-docker.sh
 ```
 
+Log out and log in again as unroot.
 Verify that Docker is available.
 
 ```
-hash -r
 docker images
 ```
 
 ### Step 8. Launch server
 
-Install credentials and launch Docker container
+Install credentials and launch Docker container.
+You will be prompted for:
+
+* your admin email
+* servername (use the hostname, i.e. XXX.api.sc-voice.net)
+* share your email (your choice)
 
 ```
 ./05-certbot.sh
+```
+Verify that SSL is running with a browser using the 
+HTTPS protocol (e.g., https://XXX.api.sc-voice.net)
+
+```
 ./06-aws-creds.sh
 ./07-configure-docker.sh
 ```
