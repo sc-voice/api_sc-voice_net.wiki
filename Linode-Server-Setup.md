@@ -1,13 +1,21 @@
 ### Step 1. Create Linode
 
-* Nanode 1GB
+Configure new Linode:
+
 * Debian 12
 * Region: Fremont
 * Shared CPU
+* Nanode 1GB ($5/month)
 * Linode Label: XXX.api.sc-voice.net (where XXX is the DNS prefix for that server)
 * Add Tag: api.sc-voice.net
 * Root Password: (generate and store in a safe place)
-* Cost: $5/month
+* Add SSH Keys: (add at least one)
+* Firewall: none (handled later)
+* VLAN: (ignore)
+* Backups: (ignore)
+* Private IP: (ignore)
+
+Click <kbd>Create Linode</kbd>
 
 ### Step 2. Secure root user
 
