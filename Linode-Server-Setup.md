@@ -1,4 +1,22 @@
-### Step 1. Create Linode
+### Step 1. Create Firewall
+
+If you haven't already done so,
+configure a new Linode Firewall for the new Linode server
+
+* name: api_sc-voice_net
+* default: DROP
+* add: accept-inbound-SSH
+* add: accept-inbound-HTTPS
+
+Save firewall. We will use this firewall instead
+of creating a individual firewall for each Linode server.
+
+<a href="https://raw.githubusercontent.com/sc-voice/admin_sc-voice_net/main/public/img/linode-firewall.png">
+  <img src="https://raw.githubusercontent.com/sc-voice/admin_sc-voice_net/main/public/img/linode-firewall.png"
+    height="100px"/>
+</a>
+
+### Step 2. Create Linode
 
 Configure new Linode:
 
@@ -10,21 +28,21 @@ Configure new Linode:
 * Add Tag: api.sc-voice.net
 * Root Password: (generate and store in a safe place)
 * Add SSH Keys: (add at least one)
-* Firewall: none (handled later)
+* Firewall: api_sc-voice_net
 * VLAN: (ignore)
 * Backups: (ignore)
 * Private IP: (ignore)
 
 Click <kbd>Create Linode</kbd>
 
-### Step 2. Update DNS record
+### Step 3. Update DNS record
 
 Add a DNS ```A``` record to the Google Domains control panet for ```sc-voice.net```.
 
 * Set the name of the new record to ```XXX.api```, where XXX is the language/function for the server.
 * Set the value of the new record to the IPV4 address of the new server.
 
-### Step 3. Set hostname
+### Step 4. Set hostname
 
 SSH into Linode server as **root** 
 
@@ -38,7 +56,7 @@ hostname
 Setting the hostname will help reduce confusion 
 when administering servers.
 
-### Step 4. Create unroot user
+### Step 5. Create unroot user
 The unroot user is standard user who can sudo when needed.
 
 SSH into Linode server as **root** and 
@@ -69,7 +87,7 @@ chmod 600 ~/.ssh/authorized_keys
 To expedite logging into the server as unroot,
 add the public SSH keys for any admins to ```~/.ssh/authorized_keys```.
 
-### Step 5. Secure root user
+### Step 6. Secure root user
 
 Test unroot setup
 
@@ -94,7 +112,7 @@ sudo systemctl restart sshd
 * Verify that SSH root login is no longer possible.
 * Verify that unroot login is still possible and has sudo permissions
 
-### Step 6. Install NGinX and Firewall 
+### Step 7. Install NGinX and Firewall 
 
 SSH to Linode server as unroot.
 
@@ -112,6 +130,12 @@ Install NGinX and UFW firewall
 cd ~/api.sc-voice.net/linode/bookworm
 ./01-install-nginx.sh
 ./02-configure-nginx.sh
+```
+
+(OPTIONAL) We rely on the Linode firewall. 
+The following script only applies if the cloud
+hosting service does not have a firewall for customers.
+```
 ./03-ufw-firewall.sh
 ```
 
@@ -136,7 +160,7 @@ sudo systemctl enable --now nginx
 
 You should see "An error occurred. ... Faithfully yours, nginx".
 
-### Step 7. Install Docker Engine
+### Step 8. Install Docker Engine
 
 SSH to Linode server as unroot.
 
@@ -152,7 +176,7 @@ Verify that Docker is available.
 docker images
 ```
 
-### Step 8. Launch server
+### Step 9. Launch server
 
 Install credentials and launch Docker container.
 You will be prompted for:
@@ -174,7 +198,7 @@ HTTPS protocol (e.g., https://XXX.api.sc-voice.net)
 
 Test with browser using HTTPS.
 
-### Step 9. Set up scheduled tasks
+### Step 10. Set up scheduled tasks
 
 ```
 ./08-cron.sh
