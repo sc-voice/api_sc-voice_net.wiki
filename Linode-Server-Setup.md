@@ -3,10 +3,10 @@
 If you haven't already done so,
 configure a new Linode Firewall for the new Linode server
 
-* name: api_sc-voice_net
-* default: DROP
-* add: accept-inbound-SSH
-* add: accept-inbound-HTTPS
+* *name:* api_sc-voice_net
+* *default:* DROP
+* *add:* accept-inbound-SSH
+* *add:* accept-inbound-HTTPS
 
 Save firewall. We will use this firewall instead
 of creating a individual firewall for each Linode server.
@@ -20,18 +20,18 @@ of creating a individual firewall for each Linode server.
 
 Configure new Linode:
 
-* Debian 12
-* Region: Fremont
+* *Operating System:* Debian 12
+* *Region:* Fremont
 * Shared CPU
 * Nanode 1GB ($5/month)
-* Linode Label: XXX.api.sc-voice.net (where XXX is the language/function for that server)
-* Add Tag: api.sc-voice.net
-* Root Password: (generate and store in a safe place)
-* Add SSH Keys: (add at least one)
-* Firewall: api_sc-voice_net
-* VLAN: (ignore)
-* Backups: (ignore)
-* Private IP: (ignore)
+* *Linode Label:* XXX.api.sc-voice.net (where XXX is the language/function for that server)
+* *Add Tag:* api.sc-voice.net
+* *Root Password:* (generate and store in a safe place)
+* *Add SSH Keys:* (add at least one)
+* *Firewall:* api_sc-voice_net
+* *VLAN:* (ignore)
+* *Backups:* (ignore)
+* *Private IP:* (ignore)
 
 Click <kbd>Create Linode</kbd>
 
