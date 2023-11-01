@@ -121,7 +121,7 @@ Install git and load server source.
 ```
 sudo apt-get update && sudo apt-get upgrade -y
 sudo apt install git -y
-git clone https://github.com/sc-voice/api.sc-voice.net.git
+git clone https://github.com/sc-voice/api_sc-voice_net.git
 ```
 
 Install NGinX and UFW firewall
