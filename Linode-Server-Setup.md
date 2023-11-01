@@ -112,7 +112,7 @@ sudo systemctl restart sshd
 * Verify that SSH root login is no longer possible.
 * Verify that unroot login is still possible and has sudo permissions
 
-### Step 7. Install NGinX and Firewall 
+### Step 7. Install NGinX 
 
 SSH to Linode server as unroot.
 
@@ -130,13 +130,6 @@ Install NGinX and UFW firewall
 cd ~/api.sc-voice.net/linode/bookworm
 ./01-install-nginx.sh
 ./02-configure-nginx.sh
-```
-
-(OPTIONAL) We rely on the Linode firewall. 
-The following script only applies if the cloud
-hosting service does not have a firewall for customers.
-```
-./03-ufw-firewall.sh
 ```
 
 Check NGinX status
@@ -159,6 +152,22 @@ sudo systemctl enable --now nginx
 ```
 
 You should see "An error occurred. ... Faithfully yours, nginx".
+
+### Step 7.1 o(OPTIONAL) Install firewall
+
+It's best to rely on the firewall provided by
+the cloud hosting service (See Step 1).
+
+The following script will create a firewall on
+the actual server.
+You should only need to do this if the cloud
+hosting service does not have a firewall for customers.
+
+If you have created a firewall in Step 1, skip this step.
+
+```
+./03-ufw-firewall.sh
+```
 
 ### Step 8. Install Docker Engine
 
@@ -203,3 +212,4 @@ Test with browser using HTTPS.
 ```
 ./08-cron.sh
 ```
+That's it!
