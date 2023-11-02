@@ -27,7 +27,7 @@ Configure new Linode:
 * *Linode Label:* XXX.api.sc-voice.net (where XXX is the language/function for that server)
 * *Add Tag:* api.sc-voice.net
 * *Root Password:* (generate and store in a safe place)
-* *Add SSH Keys:* (add at least one)
+* ~~*Add SSH Keys:* (add at least one)~~
 * *Firewall:* api_sc-voice_net
 * *VLAN:* (ignore)
 * *Backups:* (ignore)
@@ -40,7 +40,7 @@ Click <kbd>Create Linode</kbd>
 Add a DNS ```A``` record to the Google Domains control panet for ```sc-voice.net```.
 
 * Set the name of the new record to ```XXX.api```, where XXX is the language/function for the server.
-* Set the value of the new record to the IPV4 address of the new server.
+* Set the value of the new record to the public IPV4 address of the new server.
 
 ### Step 4. Set hostname
 
@@ -75,7 +75,7 @@ to not require unroot password for sudo command:
 unroot  ALL=(ALL) NOPASSWD: ALL
 ```
 
-Create a `.ssh` folder:
+Create a `.ssh` folder for user unroot:
 
 ```
 mkdir ~/.ssh
@@ -85,7 +85,8 @@ chmod 600 ~/.ssh/authorized_keys
 ```
 
 To expedite logging into the server as unroot,
-add the public SSH keys for any admins to ```~/.ssh/authorized_keys```.
+add the public SSH keys for any admins to 
+```/home/unroot/.ssh/authorized_keys```.
 
 ### Step 6. Secure root user
 
@@ -102,8 +103,10 @@ Secure root user
 sudo vim /etc/ssh/sshd_config
 ```
 
-Uncomment the ```PermitRootLogin``` line and set the value to ```no```. Save and exit vim.
-Restart ssh daemon.
+1. Uncomment the ```PermitRootLogin``` line and set the value to ```no```.
+1. Append the line ```AllowUsers root unroot```
+1. Save and exit vim.
+1. Restart ssh daemon.
 
 ```
 sudo systemctl restart sshd
