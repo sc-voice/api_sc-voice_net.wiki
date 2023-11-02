@@ -7,6 +7,8 @@ configure a new Linode Firewall for the new Linode server
 * *default:* DROP
 * *add:* accept-inbound-SSH
 * *add:* accept-inbound-HTTPS
+* Edit the _accept-inbound-SSH_ rule to allow IP addresses of 
+Voice admins.
 
 Save firewall. We will use this firewall instead
 of creating a individual firewall for each Linode server.
