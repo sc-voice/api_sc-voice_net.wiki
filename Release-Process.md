@@ -59,5 +59,5 @@ property of
 * As long as the major/minor version numbers stay the same,
 content will be released automatically.
 * Software releases must be coordinated with content producers before any software change is made in Github for api_sc-voice_net.
-* When the minor version number changes, production content releases are stopped until the major version number changes.
+* When the minor version number changes, production content releases are frozen until the major version number changes.
 * Content changes are always continuously pushed to staging.api.sc-voice.net 
