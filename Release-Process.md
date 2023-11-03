@@ -30,7 +30,7 @@ During a software release cycle, new software and content
 will show up on staging.api.sc-voice.net
 but will NOT show up on www.api.sc-voice.net.
 In other words, production servers are 
-_frozen_
+*frozen*
 during a software release cycle.
 
 In detail:
