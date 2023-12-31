@@ -5,8 +5,9 @@ configure a new Linode Firewall for the new Linode server
 
 * *name:* api_sc-voice_net
 * *default:* DROP
-* *add:* accept-inbound-SSH
-* *add:* accept-inbound-HTTPS
+* *add:* accept-inbound-SSH allow SSH admin access
+* *add:* accept-inbound-HTTP allow certbot renewal
+* *add:* accept-inbound-HTTPS allow normal web traffic
 * Edit the _accept-inbound-SSH_ rule to allow IP addresses of 
 Voice admins.
 
