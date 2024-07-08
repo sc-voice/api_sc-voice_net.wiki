@@ -38,7 +38,7 @@ Where
 | ssml | AWS Polly SSML for Pali word |
 | vnameRoot | AWS Polly voice name for Pali. Only "hi-IN" voices can handle IPA for Pāli. (Aditi) |
 | vnameTrans | AWS Polly voice name for entry language. Only "en-XX" voices are supported at this time (Amy) |
-| volume | server audio cache volume |
+| volume | server audio cache directory |
 | definition | array of DPD definitions for paliWord |
 
 ### REST GET [/scv/dictionary/en/dpd-ipa/:paliWord/Aditi/:ipa](https://staging.api.sc-voice.net/scv/dictionary/en/dpd-ipa/dhamma/Aditi/%C9%96h%C9%99m%20m%C9%99)
@@ -82,7 +82,7 @@ Where
 | ssml | AWS Polly SSML for Pali word |
 | vnameRoot | AWS Polly voice name for Pali. Only "hi-IN" voices can handle IPA for Pāli. (Aditi) |
 | vnameTrans | AWS Polly voice name for entry language. Only "en-XX" voices are supported at this time (Amy) |
-| volume | server audio cache volume |
+| volume | server audio cache directory |
 | definition | array of DPD definitions for paliWord |
 
 
