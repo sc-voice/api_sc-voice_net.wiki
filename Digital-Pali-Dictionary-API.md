@@ -7,10 +7,10 @@ Returns JSON for DPD entry and audio of given Pali word:
 {
   "customIpaLimit": 10,
   "cached": 1,
-  "ipa": "bhagave",
-  "paliGuid": "119d43a994adeee5cb2d18af097033a4",
-  "paliWord": "bhagavā",
-  "ssml": "<phoneme alphabet=\"ipa\" ph=\"bhagave\">bhagavā</phoneme><break time=\"0.001s\"/>",
+  "ipa": "ɖhəm mə",
+  "paliGuid": "9937cb38e7d47725b5c00449d72eb40e",
+  "paliWord": "dhamma",
+  "ssml": "<phoneme alphabet=\"ipa\" ph=\"ɖhəm mə\">dhamma</phoneme><break time=\"0.001s\"/>",
   "vnameRoot": "Aditi",
   "vnameTrans": "Amy",
   "volume": "dpd",
@@ -43,18 +43,18 @@ Where
 
 ### REST GET [/scv/dictionary/en/dpd-ipa/:paliWord/Aditi/:ipa](https://staging.api.sc-voice.net/scv/dictionary/en/dpd-ipa/dhamma/Aditi/%C9%96h%C9%99m%20m%C9%99)
 
-Returns JSON for DPD entry and audio of given Pali word with custom IPA:
+Returns JSON for DPD entry and audio GUID of given Pali word with custom IPA:
 
-Returns custom IPA audio for given paliWord.
+Returns custom IPA audio for given paliWord. To prevent cost overruns, custom IPA audio is throttled by the customIpaLimit. Only non-cached custom IPA requests are throttled in this manner. Previously cached custom IPA audio is not subject to this limit, so the same custom IPA request can be submitted multiple times without being throttled. Cached audio is removed periodically during server maintenance. Once the customIpaLimit is exceeded, all future custom IPA requests will use the default IPA for generating audio. The customIpaLimit is reset every eight hours, although both the limit and the time period may change in the future.
 
 ```
 {
   "customIpaLimit": 10,
   "cached": 1,
-  "ipa": "bhagave",
-  "paliGuid": "119d43a994adeee5cb2d18af097033a4",
-  "paliWord": "bhagavā",
-  "ssml": "<phoneme alphabet=\"ipa\" ph=\"bhagave\">bhagavā</phoneme><break time=\"0.001s\"/>",
+  "ipa": "ɖhəm mə",
+  "paliGuid": "9937cb38e7d47725b5c00449d72eb40e",
+  "paliWord": "dhamma",
+  "ssml": "<phoneme alphabet=\"ipa\" ph=\"ɖhəm mə\">dhamma</phoneme><break time=\"0.001s\"/>",
   "vnameRoot": "Aditi",
   "vnameTrans": "Amy",
   "volume": "dpd",
