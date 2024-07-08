@@ -1,7 +1,7 @@
 The Digital Pali Dictionary (DPD) API provides access to an abridged version of the [Digital Pali Dictionary](https://digitalpalidictionary.github.io/titlepage.html) in order to support [SC-Voice](https://sc-voice.net) and its companion websites.
 
 ### REST GET [/scv/dictionary/en/dpd/:paliWord/Aditi/Amy](https://staging.api.sc-voice.net/scv/dictionary/en/dpd/dhamma/Aditi/Amy)
-Returns JSON for DPD entry and audio of given Pali word:
+Returns JSON for DPD entry and audio of given Pali word (TBD: and its definitions):
 
 ```
 {
@@ -43,7 +43,7 @@ Where
 
 ### REST GET [/scv/dictionary/en/dpd-ipa/:paliWord/Aditi/:ipa](https://staging.api.sc-voice.net/scv/dictionary/en/dpd-ipa/dhamma/Aditi/%C9%96h%C9%99m%20m%C9%99)
 
-Returns JSON for DPD entry and audio GUID of given Pali word with custom IPA:
+Returns JSON for DPD entry and audio GUID of given Pali word with custom IPA. This request does NOT generate audio for definitions:
 
 Returns custom IPA audio for given paliWord. To prevent cost overruns, custom IPA audio is throttled by the customIpaLimit. Only non-cached custom IPA requests are throttled in this manner. Previously cached custom IPA audio is not subject to this limit, so the same custom IPA request can be submitted multiple times without being throttled. Cached audio is removed periodically during server maintenance. Once the customIpaLimit is exceeded, all future custom IPA requests will use the default IPA for generating audio. The customIpaLimit is reset every eight hours, although both the limit and the time period may change in the future.
 
